@@ -1,35 +1,49 @@
 from pathlib import Path
 
-HOME = Path.home()
-PROJECTS = HOME / "Developer" / "Projects" / "Active"
-
 
 class ProjectManager:
+    """
+    Handles all operations related to projects.
+    """
+
+    def __init__(self):
+        # User's home directory
+        self.home = Path.home()
+
+        # Folder where active projects will be stored
+        self.projects_path = (
+            self.home /
+            "Developer" /
+            "Projects" /
+            "Active"
+        )
+
+        # Ensure the Active folder exists
+        self.projects_path.mkdir(parents=True, exist_ok=True)
 
     def create_project(self):
-        print("\nCreate New Project")
-        print("-" * 30)
+        """
+        Creates a new project folder.
+        """
 
-        name = input("Project Name: ").strip()
+        print("\n========== Create New Project ==========\n")
 
-        if not name:
-            print("Project name cannot be empty.")
+        project_name = input("Project Name : ").strip()
+
+        # Validation 1
+        if project_name == "":
+            print("\n❌ Project name cannot be empty.\n")
             return
 
-        project_path = PROJECTS / name
+        project_folder = self.projects_path / project_name
 
-        if project_path.exists():
-            print("Project already exists.")
+        # Validation 2
+        if project_folder.exists():
+            print("\n❌ Project already exists.\n")
             return
 
-        project_path.mkdir(parents=True)
+        # Create the folder
+        project_folder.mkdir()
 
-        (project_path / "src").mkdir()
-        (project_path / "docs").mkdir()
-        (project_path / "tests").mkdir()
-
-        (project_path / "README.md").touch()
-        (project_path / ".gitignore").touch()
-
-        print(f"\nProject created successfully!")
-        print(project_path)
+        print("\n✅ Project Created Successfully!\n")
+        print(f"Location : {project_folder}\n")

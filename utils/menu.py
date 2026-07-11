@@ -1,7 +1,7 @@
 def show_menu():
 
     print("\n" + "=" * 45)
-    print("        Developer Hub v1.0")
+    print("          Developer Hub")
     print("=" * 45)
 
     print("1. Create New Project")

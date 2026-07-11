@@ -1,4 +1,9 @@
 from utils.menu import show_menu
+from managers.project_manager import ProjectManager
+
+
+project_manager = ProjectManager()
+
 
 def main():
 
@@ -7,23 +12,30 @@ def main():
         choice = show_menu()
 
         if choice == "1":
-            print("Create Project Selected")
+
+            project_manager.create_project()
 
         elif choice == "2":
-            print("List Projects Selected")
+
+            print("\nList Projects\n")
 
         elif choice == "3":
-            print("Open Project Selected")
+
+            print("\nOpen Project\n")
 
         elif choice == "4":
-            print("Search Project Selected")
+
+            print("\nSearch Project\n")
 
         elif choice == "0":
-            print("Goodbye!")
+
+            print("\nGoodbye, sahodaran!\n")
             break
 
         else:
-            print("Invalid Choice")
+
+            print("\nInvalid Choice\n")
+
 
 if __name__ == "__main__":
     main()
