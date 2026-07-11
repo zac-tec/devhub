@@ -1,7 +1,6 @@
 from utils.menu import show_menu
 from managers.project_manager import ProjectManager
 
-
 project_manager = ProjectManager()
 
 
@@ -17,15 +16,15 @@ def main():
 
         elif choice == "2":
 
-            print("\nList Projects\n")
+            project_manager.list_projects()
 
         elif choice == "3":
 
-            print("\nOpen Project\n")
+            print("\nOpen Project (Coming Soon)\n")
 
         elif choice == "4":
 
-            print("\nSearch Project\n")
+            print("\nSearch Project (Coming Soon)\n")
 
         elif choice == "0":
 

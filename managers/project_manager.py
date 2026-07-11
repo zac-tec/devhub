@@ -3,14 +3,13 @@ from pathlib import Path
 
 class ProjectManager:
     """
-    Handles all operations related to projects.
+    Handles all project related operations.
     """
 
     def __init__(self):
-        # User's home directory
+
         self.home = Path.home()
 
-        # Folder where active projects will be stored
         self.projects_path = (
             self.home /
             "Developer" /
@@ -18,32 +17,59 @@ class ProjectManager:
             "Active"
         )
 
-        # Ensure the Active folder exists
-        self.projects_path.mkdir(parents=True, exist_ok=True)
+        self.projects_path.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+    # -----------------------------------------
 
     def create_project(self):
-        """
-        Creates a new project folder.
-        """
 
         print("\n========== Create New Project ==========\n")
 
         project_name = input("Project Name : ").strip()
 
-        # Validation 1
         if project_name == "":
-            print("\n❌ Project name cannot be empty.\n")
+
+            print("\nProject name cannot be empty.\n")
             return
 
         project_folder = self.projects_path / project_name
 
-        # Validation 2
         if project_folder.exists():
-            print("\n❌ Project already exists.\n")
+
+            print("\nProject already exists.\n")
             return
 
-        # Create the folder
         project_folder.mkdir()
 
-        print("\n✅ Project Created Successfully!\n")
-        print(f"Location : {project_folder}\n")
+        print("\nProject Created Successfully!\n")
+        print(project_folder)
+
+    # -----------------------------------------
+
+    def list_projects(self):
+
+        print("\n========== Active Projects ==========\n")
+
+        projects = []
+
+        for item in self.projects_path.iterdir():
+
+            if item.is_dir():
+
+                projects.append(item.name)
+
+        if len(projects) == 0:
+
+            print("No Projects Found.\n")
+            return
+
+        projects.sort()
+
+        for index, project in enumerate(projects, start=1):
+
+            print(f"{index}. {project}")
+
+        print(f"\nTotal Projects : {len(projects)}\n")
